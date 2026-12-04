@@ -33,11 +33,11 @@ const ASSETS_TO_CACHE = [
   'assets/sweetalert2/sweetalert2.min.js',
 ];
 
+
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME)
       .then((cache) => cache.addAll(ASSETS_TO_CACHE))
-      .then(() => self.skipWaiting())
   );
 });
 
