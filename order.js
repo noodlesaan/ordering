@@ -52,9 +52,15 @@ document.addEventListener("DOMContentLoaded", async () => {
 
   function handleSWWaiting(reg) {
     Swal.fire({
+      title: "بروزرسانی برنامه",
       text: "نسخه جدید آماده است.",
       icon: "info",
       confirmButtonText: "بروزرسانی",
+      cancelButtonText: "بعداً",
+      showCancelButton: true,
+      reverseButtons: true,
+      allowOutsideClick: false,
+      allowEscapeKey: true
     }).then((result) => {
       if (result.isConfirmed && reg.waiting) {
         reg.waiting.postMessage('SKIP_WAITING');
