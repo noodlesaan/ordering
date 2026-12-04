@@ -1,5 +1,5 @@
 // Bump this version whenever you deploy changes to HTML/JS/CSS/JSON.
-const CACHE_NAME = 'ordering-app-v1.1.3';
+const CACHE_NAME = 'ordering-app-v1.1.4';
 
 const ASSETS_TO_CACHE = [
   'index.html',
@@ -37,7 +37,6 @@ self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME)
       .then((cache) => cache.addAll(ASSETS_TO_CACHE))
-      .then(() => self.skipWaiting())
   );
 });
 
