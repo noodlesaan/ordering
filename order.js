@@ -5,7 +5,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   const isLocalDev =
     location.hostname === 'localhost' || location.hostname === '127.0.0.1';
 
-  if ('serviceWorker' in navigator && !isLocalDev) {
+  if ('serviceWorker' in navigator) {
     try {
       const reg = await navigator.serviceWorker.register('sw.js');
 
