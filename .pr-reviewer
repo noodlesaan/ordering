@@ -1,5 +1,5 @@
 [reviewer]
-mention = "@osl-pr-reviewer review"
+mention = "@noodlesaan review"
 allowed_users = ["sepandhaghighi"]
 post_pr_comment = true
 review_event = "COMMENT"
