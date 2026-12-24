@@ -12,7 +12,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   const isLocalDev =
     location.hostname === 'localhost' || location.hostname === '127.0.0.1';
 
-  if ('serviceWorker' in navigator && !isLocalDev) {
+  if ('serviceWorker' in navigator) {
     try {
       const reg = await navigator.serviceWorker.register('sw.js');
       if (reg.waiting) handleSWWaiting(reg);
@@ -51,10 +51,21 @@ document.addEventListener("DOMContentLoaded", async () => {
   }
 
   function handleSWWaiting(reg) {
-    const banner = document.getElementById('updateBanner');
-    const btn = document.getElementById('updateReloadBtn');
-    if (banner) banner.classList.remove('hidden');
-    if (btn) btn.onclick = () => { reg.waiting.postMessage('SKIP_WAITING'); };
+    Swal.fire({
+      title: "بروزرسانی برنامه",
+      text: "نسخه جدید آماده است.",
+      icon: "info",
+      confirmButtonText: "بروزرسانی",
+      cancelButtonText: "بعداً",
+      showCancelButton: true,
+      reverseButtons: true,
+      allowOutsideClick: false,
+      allowEscapeKey: true
+    }).then((result) => {
+      if (result.isConfirmed && reg.waiting) {
+        reg.waiting.postMessage('SKIP_WAITING');
+      }
+    });
   }
 
   // Clear yesterday's orders when a new business day starts (5 AM rollover).
