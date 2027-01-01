@@ -1,5 +1,5 @@
 (function () {
-  const APP_VERSION = "1.1.4";
+  const APP_VERSION = "1.1.5";
   const BUSINESS_DAY_START_HOUR = 5;
 
   function formatLocalDate(date) {

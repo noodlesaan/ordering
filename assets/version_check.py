@@ -5,7 +5,7 @@ import sys
 import codecs
 
 Failed = 0
-VERSION = "1.1.4"
+VERSION = "1.1.5"
 
 
 SERVICE_WORKER_ITEMS = ["const CACHE_NAME = 'ordering-app-v{0}'"]
